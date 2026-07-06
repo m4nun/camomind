@@ -1,0 +1,570 @@
+```html
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nap Station - สถานีชาร์จแบตคน(อยาก)นอน</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Mitr -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        heading: ['Mitr', 'sans-serif'],
+                    },
+                    colors: {
+                        nap: {
+                            dark: '#0B132B',
+                            deep: '#1C2541',
+                            primary: '#3A506B',
+                            accent: '#6FFFE9',
+                            warm: '#FEEAFA',
+                            gold: '#FFD166',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #0B132B;
+        }
+        .heading-font {
+            font-family: 'Mitr', sans-serif;
+        }
+        /* Custom smooth transition */
+        .transition-all-300 {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-slate-200 overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-nap-dark/95 backdrop-blur-md border-b border-nap-primary/30 py-4 px-6">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <span class="text-2xl text-nap-accent"><i class="fa-solid fa-moon"></i></span>
+                <span class="heading-font text-xl font-bold tracking-wider text-white">Nap<span class="text-nap-accent">Station</span></span>
+            </a>
+            <div class="hidden md:flex space-x-8 items-center text-sm font-medium">
+                <a href="#problem" class="text-slate-300 hover:text-nap-accent transition-all-300">ปัญหาการนอน</a>
+                <a href="#activities" class="text-slate-300 hover:text-nap-accent transition-all-300">กิจกรรมของเรา</a>
+                <a href="#outcomes" class="text-slate-300 hover:text-nap-accent transition-all-300">ผลลัพธ์</a>
+                <a href="#details" class="text-slate-300 hover:text-nap-accent transition-all-300">ข้อมูลกิจกรรม</a>
+            </div>
+            <a href="#register" class="bg-gradient-to-r from-nap-accent/20 to-nap-accent/10 border border-nap-accent text-nap-accent hover:bg-nap-accent hover:text-nap-dark px-5 py-2 rounded-full text-sm font-semibold transition-all-300 shadow-[0_0_15px_rgba(110,255,233,0.15)]">
+                จองที่นั่งฟรี
+            </a>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero Section -->
+    <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-16 px-6">
+        <!-- Background Overlay / Image Placeholder with gradient -->
+        <div class="absolute inset-0 z-0 bg-cover bg-center opacity-40 mix-blend-lighten" style="background-image: url('https://images.unsplash.com/photo-1511295742364-92b93453a5c0?auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-nap-dark/60 via-nap-dark/90 to-nap-dark z-0"></div>
+        
+        <!-- Animated floating glowing circles -->
+        <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-nap-primary/20 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-purple-950/30 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold bg-nap-primary/50 text-nap-accent border border-nap-accent/30 mb-6 uppercase tracking-wider animate-bounce">
+                <span class="w-2 h-2 rounded-full bg-nap-accent mr-2"></span> กิจกรรมดีๆ เพื่อสุขภาพชุมชน
+            </span>
+            
+            <h1 class="heading-font text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight mb-6">
+                Nap Station <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-nap-accent via-blue-300 to-indigo-200">
+                    สถานีชาร์จแบตคน(อยาก)นอน
+                </span>
+            </h1>
+            
+            <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto mb-4 font-light">
+                พื้นที่พักใจ ฟื้นฟูการนอนหลับ สำหรับคนทุกวัยในชุมชน
+            </p>
+            <p class="text-base sm:text-lg text-amber-200 max-w-2xl mx-auto mb-10 font-medium">
+                เครียดจากการทำงาน? เรียนหนักจนปวดหัว? หรือนอนหลับยากตอนกลางคืน?<br class="hidden sm:inline">
+                หนีความวุ่นวาย แล้วมาผ่อนคลายอย่างแท้จริงกับเรา... <span class="text-nap-accent underline underline-offset-4">ฟรี! ทุกเย็นวันเสาร์</span>
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#register" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-nap-accent to-emerald-400 text-nap-dark font-bold text-lg rounded-xl shadow-[0_4px_20px_rgba(110,255,233,0.4)] hover:shadow-[0_4px_25px_rgba(110,255,233,0.6)] hover:scale-[1.02] active:scale-95 transition-all-300 text-center">
+                    👉 จองที่นั่งล่วงหน้า (ฟรี) 👈
+                </a>
+                <a href="#activities" class="w-full sm:w-auto px-8 py-4 bg-white/5 border border-white/10 hover:bg-white/10 text-white font-medium text-lg rounded-xl transition-all-300 text-center">
+                    ดูรายละเอียดกิจกรรม
+                </a>
+            </div>
+
+            <p class="text-xs text-slate-400 mt-4 flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-triangle-exclamation text-amber-400"></i>
+                จำกัดเพียง 30 ท่าน/รอบ เพื่อความเป็นส่วนตัวและความผ่อนคลายสูงสุด
+            </p>
+        </div>
+    </section>
+
+    <!-- Section 2: The Problem -->
+    <section id="problem" class="py-20 px-6 bg-gradient-to-b from-nap-dark to-nap-deep relative">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="heading-font text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4">
+                    คุณภาพการนอนของคุณ... เป็นแบบนี้อยู่หรือเปล่า?
+                </h2>
+                <p class="text-slate-400">ลองเช็กอาการของคุณด้านล่างนี้ (สามารถติ๊กเลือกเพื่อทบทวนตัวเองได้ครับ)</p>
+            </div>
+
+            <!-- Checklist Box -->
+            <div class="bg-nap-dark/60 border border-nap-primary/40 rounded-2xl p-6 sm:p-10 shadow-2xl backdrop-blur-sm max-w-2xl mx-auto">
+                <div class="space-y-4">
+                    <!-- Interactive Checkbox 1 -->
+                    <label class="flex items-start p-4 rounded-xl hover:bg-white/5 cursor-pointer transition-all-300 group">
+                        <input type="checkbox" class="w-5 h-5 rounded border-slate-500 text-nap-accent focus:ring-nap-accent bg-transparent mt-1 mr-4 accent-nap-accent">
+                        <div>
+                            <span class="text-lg font-medium text-slate-200 group-hover:text-white transition-all-300">ตื่นมาแล้วรู้สึกไม่สดชื่น อ่อนเพลียตลอดวัน</span>
+                            <p class="text-sm text-slate-400">รู้สึกเหมือนนอนไม่พอ สมองตื้อและง่วงซึมในช่วงบ่าย</p>
+                        </div>
+                    </label>
+
+                    <!-- Interactive Checkbox 2 -->
+                    <label class="flex items-start p-4 rounded-xl hover:bg-white/5 cursor-pointer transition-all-300 group">
+                        <input type="checkbox" class="w-5 h-5 rounded border-slate-500 text-nap-accent focus:ring-nap-accent bg-transparent mt-1 mr-4 accent-nap-accent">
+                        <div>
+                            <span class="text-lg font-medium text-slate-200 group-hover:text-white transition-all-300">ไถมือถือจนดึก รู้ตัวอีกทีก็เช้าแล้ว</span>
+                            <p class="text-sm text-slate-400">ภาวะ Revenge Bedtime Procrastination ที่เอาเวลานอนมาชดเชยอิสระส่วนตัว</p>
+                        </div>
+                    </label>
+
+                    <!-- Interactive Checkbox 3 -->
+                    <label class="flex items-start p-4 rounded-xl hover:bg-white/5 cursor-pointer transition-all-300 group">
+                        <input type="checkbox" class="w-5 h-5 rounded border-slate-500 text-nap-accent focus:ring-nap-accent bg-transparent mt-1 mr-4 accent-nap-accent">
+                        <div>
+                            <span class="text-lg font-medium text-slate-200 group-hover:text-white transition-all-300">เครียด สะสมความกังวลจนนอนไม่หลับ</span>
+                            <p class="text-sm text-slate-400">นอนคิดมากเรื่องงานหรือเรื่องอนาคต หรือชอบสะดุ้งตื่นมากลางดึกแล้วหลับต่อยาก</p>
+                        </div>
+                    </label>
+
+                    <!-- Interactive Checkbox 4 -->
+                    <label class="flex items-start p-4 rounded-xl hover:bg-white/5 cursor-pointer transition-all-300 group">
+                        <input type="checkbox" class="w-5 h-5 rounded border-slate-500 text-nap-accent focus:ring-nap-accent bg-transparent mt-1 mr-4 accent-nap-accent">
+                        <div>
+                            <span class="text-lg font-medium text-slate-200 group-hover:text-white transition-all-300">ปวดเมื่อยตึงคอ บ่า ไหล่ (ออฟฟิศซินโดรม)</span>
+                            <p class="text-sm text-slate-400">ร่างกายไม่สบายตัวตลอดคืน พลิกตัวบ่อยเพราะความปวดเมื่อยรบกวน</p>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="mt-8 pt-8 border-t border-nap-primary/30 text-center">
+                    <p class="text-lg text-slate-300 mb-3">
+                        <i class="fa-solid fa-heart-crack text-rose-400 mr-2"></i><strong>ปัญหาเหล่านี้ไม่ใช่เรื่องเล็ก!</strong>
+                    </p>
+                    <p class="text-slate-400 text-sm leading-relaxed max-w-lg mx-auto">
+                        การนอนหลับที่ไม่ดีส่งผลลบต่อระบบภูมิคุ้มกัน อารมณ์ ความจำ และเสี่ยงต่อโรคความดันโลหิตสูง... ถึงเวลาให้รางวัลตัวเองด้วยการพักผ่อนอย่างถูกวิธีแล้วหรือยัง?
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: The Solution & Activities -->
+    <section id="activities" class="py-20 px-6 bg-nap-deep relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-nap-accent font-semibold tracking-wider uppercase text-sm">การผ่อนคลายที่สมบูรณ์แบบ</span>
+                <h2 class="heading-font text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">
+                    3 ประสบการณ์ฮีลใจ ที่ Nap Station เตรียมไว้ให้คุณ
+                </h2>
+                <p class="text-slate-400 max-w-xl mx-auto">เราออกแบบสภาพแวดล้อมและกิจกรรมทางวิทยาศาสตร์เพื่อให้คุณนอนหลับได้ลึกและมีประสิทธิภาพที่สุด</p>
+            </div>
+
+            <!-- Activities Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Activity 1 -->
+                <div class="bg-nap-dark/60 rounded-2xl overflow-hidden border border-nap-primary/30 hover:border-nap-accent/40 transition-all-300 group flex flex-col h-full shadow-lg">
+                    <div class="h-52 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-nap-dark to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80" alt="Herbal Tea Corner" class="w-full h-full object-cover group-hover:scale-105 transition-all-300" onerror="this.src='https://placehold.co/600x400/1C2541/FFFFFF?text=Herbal+Tea+Corner'">
+                        <div class="absolute top-4 left-4 z-20 bg-nap-dark/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-nap-accent/30 text-xs text-nap-accent">
+                            <i class="fa-solid fa-mug-hot mr-1"></i> เริ่มต้นด้วยความอุ่นสบาย
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="heading-font text-xl font-bold text-white mb-3 flex items-center gap-2">
+                            <span>1. ☕ มุมชาสมุนไพรเพื่อความผ่อนคลาย</span>
+                        </h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-grow">
+                            เริ่มต้นการพักผ่อนด้วยเครื่องดื่มอุ่นๆ ปราศจากคาเฟอีน คัดสรรสมุนไพรพื้นบ้าน เช่น คาโมมายล์ เก๊กฮวย และใบเตย ที่ช่วยบำรุงระบบประสาท ลดความตึงเครียดของกล้ามเนื้อ และปรับอุณหภูมิร่างกายให้เหมาะสม
+                        </p>
+                        <ul class="text-xs text-slate-400 space-y-2 pt-4 border-t border-slate-800">
+                            <li><i class="fa-solid fa-circle-check text-nap-accent mr-1"></i> ชาสดใหม่หอมกรุ่นทุกวัน</li>
+                            <li><i class="fa-solid fa-circle-check text-nap-accent mr-1"></i> ลดกระบวนการตึงเครียดในสมอง</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Activity 2 -->
+                <div class="bg-nap-dark/60 rounded-2xl overflow-hidden border border-nap-primary/30 hover:border-nap-accent/40 transition-all-300 group flex flex-col h-full shadow-lg">
+                    <div class="h-52 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-nap-dark to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?auto=format&fit=crop&w=600&q=80" alt="Sound & Mind Therapy" class="w-full h-full object-cover group-hover:scale-105 transition-all-300" onerror="this.src='https://placehold.co/600x400/1C2541/FFFFFF?text=Sound+Therapy'">
+                        <div class="absolute top-4 left-4 z-20 bg-nap-dark/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-nap-accent/30 text-xs text-nap-accent">
+                            <i class="fa-solid fa-music mr-1"></i> คลื่นเสียงเพื่อความสงบ
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="heading-font text-xl font-bold text-white mb-3 flex items-center gap-2">
+                            <span>2. 🎵 ศาสตร์แห่งความสงบด้วยเสียง</span>
+                        </h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-grow">
+                            เอนกายลงบนเบาะและเสื่อโยคะที่นุ่มสบาย ท่ามกลางแสงไฟสลัว (Ambient Light) และรับฟังคลื่นเสียงบำบัด (Sound Bath) เช่น เสียงธรรมชาติ และดนตรีบรรเลงความถี่ต่ำที่จะคอยกล่อมเกลาจิตใจให้สงบและหลับลึกยิ่งขึ้น
+                        </p>
+                        <ul class="text-xs text-slate-400 space-y-2 pt-4 border-t border-slate-800">
+                            <li><i class="fa-solid fa-circle-check text-nap-accent mr-1"></i> อุปกรณ์นอนเกรดพรีเมียมครบครัน</li>
+                            <li><i class="fa-solid fa-circle-check text-nap-accent mr-1"></i> ปลอบประโลมอารมณ์ด้วยเสียงคลื่นความถี่ต่ำ</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Activity 3 -->
+                <div class="bg-nap-dark/60 rounded-2xl overflow-hidden border border-nap-primary/30 hover:border-nap-accent/40 transition-all-300 group flex flex-col h-full shadow-lg">
+                    <div class="h-52 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-nap-dark to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80" alt="Digital Detox Zone" class="w-full h-full object-cover group-hover:scale-105 transition-all-300" onerror="this.src='https://placehold.co/600x400/1C2541/FFFFFF?text=Digital+Detox+Zone'">
+                        <div class="absolute top-4 left-4 z-20 bg-nap-dark/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-nap-accent/30 text-xs text-nap-accent">
+                            <i class="fa-solid fa-mobile-screen-button mr-1"></i> ปิดหน้าจอ พักสายตา
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="heading-font text-xl font-bold text-white mb-3 flex items-center gap-2">
+                            <span>3. 📵 พื้นที่ปลอดความวุ่นวาย</span>
+                        </h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-grow">
+                            กติกาสำคัญที่สุดของเราคือ "งดใช้มือถือ" ตลอดระยะเวลากิจกรรม เพื่อสร้างพื้นที่ปลอดภัยอันสมบูรณ์ให้ดวงตาได้พักจากแสงสีฟ้า (Blue Light) และตัดขาดจากการแจ้งเตือนที่ตึงเครียดภายนอก
+                        </p>
+                        <ul class="text-xs text-slate-400 space-y-2 pt-4 border-t border-slate-800">
+                            <li><i class="fa-solid fa-circle-check text-nap-accent mr-1"></i> กล่องฝากโทรศัพท์ปลอดภัยสูง</li>
+                            <li><i class="fa-solid fa-circle-check text-nap-accent mr-1"></i> คืนเวลากับใจตัวเองแบบ 100%</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Expected Outcomes -->
+    <section id="outcomes" class="py-20 px-6 bg-gradient-to-b from-nap-deep to-nap-dark relative">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-nap-accent font-semibold text-sm tracking-wider uppercase">การเปลี่ยนแปลงที่คุณรู้สึกได้</span>
+                    <h2 class="heading-font text-3xl sm:text-4xl font-bold text-white mt-2 mb-6">
+                        สิ่งที่คุณจะได้รับจาก Nap Station
+                    </h2>
+                    <p class="text-slate-300 mb-8 leading-relaxed">
+                        เราไม่ได้ให้คุณแค่ชั่วโมงนอนพัก แต่เราให้ "เครื่องมือ" และ "พลังงาน" ที่ยอดเยี่ยมกลับไป เพื่อให้คุณไปสร้างสุขอนามัยในการนอนที่ดีในชีวิตประจำวันของตัวคุณเอง
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <!-- Outcome item 1 -->
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mt-1">
+                                <i class="fa-solid fa-bed"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-white">หลับสบายขึ้นอย่างเป็นธรรมชาติ</h4>
+                                <p class="text-sm text-slate-400">เรียนรู้วิธีจัดการความเครียดก่อนนอน (Sleep Hygiene) และเข้าใจสมดุลของร่างกายตนเอง</p>
+                            </div>
+                        </div>
+
+                        <!-- Outcome item 2 -->
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 mt-1">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-white">จิตใจสงบและลดความวุ่นวาย</h4>
+                                <p class="text-sm text-slate-400">ลดระดับฮอร์โมนความเครียด คลายความวิตกกังวล และกลับไปมีสมาธิกับการดำเนินชีวิตที่ขึ้นกว่าเดิม</p>
+                            </div>
+                        </div>
+
+                        <!-- Outcome item 3 -->
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 mt-1">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-white">สุขภาพแข็งแรงขึ้น</h4>
+                                <p class="text-sm text-slate-400">เมื่อได้พักลึก ร่างกายจะมีโอกาสฟื้นบำรุงหัวใจ เพิ่มระบบภูมิคุ้มกัน และชะลอวัยอย่างเป็นธรรมชาติ</p>
+                            </div>
+                        </div>
+
+                        <!-- Outcome item 4 -->
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 mt-1">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-white">คอมมูนิตี้ที่อบอุ่นและเข้าใจกัน</h4>
+                                <p class="text-sm text-slate-400">พื้นที่แลกเปลี่ยนความคิด แบ่งปันประสบการณ์ และสร้างมิตรภาพที่ดีกับผู้คนรอบตัวที่มีแนวคิดรักสุขภาพเหมือนกัน</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Side Image with visual block -->
+                <div class="relative lg:ml-10">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-nap-accent to-indigo-500 rounded-3xl opacity-10 blur-2xl"></div>
+                    <div class="relative border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1541480601022-2308c0f02487?auto=format&fit=crop&w=800&q=80" alt="Meditation and Sleep" class="w-full h-auto object-cover" onerror="this.src='https://placehold.co/800x600/1C2541/FFFFFF?text=Meditation'">
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-nap-dark via-nap-dark/60 to-transparent">
+                            <blockquote class="text-slate-200 italic font-light">
+                                "พื้นที่ปลอดภัยและเสียงคลื่นความถี่บำบัด เปลี่ยนแปลงสภาวะทางอารมณ์จากเหนื่อยล้าไปสู่เบาสบายในเพียงเวลาไม่กี่นาที"
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Event Details & CTA -->
+    <section id="details" class="py-20 px-6 bg-nap-dark relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Info Grid -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div>
+                        <span class="text-amber-300 font-semibold tracking-wider text-sm">ข้อมูลการจัดกิจกรรม</span>
+                        <h2 class="heading-font text-3xl sm:text-4xl font-bold text-white mt-2">
+                            เตรียมตัวมาพักผ่อนกับเรา
+                        </h2>
+                        <p class="text-slate-400 mt-4 leading-relaxed">
+                            ขอต้อนรับผู้ที่เหนื่อยล้าและมองหาความเงียบสงบในคืนวันเสาร์ มาเตรียมความพร้อมล่วงหน้าเพื่อประสบการณ์ชาร์จพลังอันแสนวิเศษด้วยกัน
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="bg-nap-deep/60 border border-nap-primary/20 p-5 rounded-xl flex items-start space-x-4">
+                            <span class="text-3xl text-nap-accent mt-1"><i class="fa-regular fa-calendar-check"></i></span>
+                            <div>
+                                <h4 class="font-bold text-white">วันจัดกิจกรรม</h4>
+                                <p class="text-sm text-slate-300 mt-1">ทุกเย็นวันเสาร์<br class="hidden sm:inline">(ตลอดเดือนนี้)</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-nap-deep/60 border border-nap-primary/20 p-5 rounded-xl flex items-start space-x-4">
+                            <span class="text-3xl text-nap-accent mt-1"><i class="fa-regular fa-clock"></i></span>
+                            <div>
+                                <h4 class="font-bold text-white">เวลาผ่อนคลาย</h4>
+                                <p class="text-sm text-slate-300 mt-1">18.00 น. - 19.30 น.<br class="hidden sm:inline">(1 ชั่วโมงครึ่งเต็มๆ)</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-nap-deep/60 border border-nap-primary/20 p-5 rounded-xl flex items-start space-x-4 sm:col-span-2">
+                            <span class="text-3xl text-nap-accent mt-1"><i class="fa-solid fa-map-location-dot"></i></span>
+                            <div>
+                                <h4 class="font-bold text-white">สถานที่จัดงาน</h4>
+                                <p class="text-sm text-slate-300 mt-1">ศาลาอเนกประสงค์ / ศูนย์สุขภาพชุมชน โครงการรักสุข ซอย 1</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- What to Bring -->
+                    <div class="bg-indigo-950/40 border border-indigo-500/20 p-6 rounded-2xl">
+                        <h4 class="font-bold text-white flex items-center mb-3">
+                            <i class="fa-solid fa-suitcase-rolling text-nap-accent mr-2"></i>สิ่งที่แนะนำให้คุณเตรียมมา
+                        </h4>
+                        <ul class="text-sm text-slate-300 space-y-2 pl-6 list-disc">
+                            <li>เสื้อผ้าที่สวมใส่สบาย สะดวกต่อการเอนตัวนอน</li>
+                            <li>เสื่อโยคะ หรือ หมอนใบโปรดของคุณ (ถ้าคุณมีแบบที่คุ้นเคย)</li>
+                            <li>เตรียมใจที่พร้อมจะวางความทุกข์ เพื่อให้ตัวคุณได้หลับและหยุดพักอย่างแท้จริง</li>
+                        </ul>
+                    </div>
+
+                    <!-- Notice Alert -->
+                    <div class="bg-amber-500/10 border border-amber-500/20 p-5 rounded-xl text-amber-200/90 text-sm flex items-start">
+                        <i class="fa-solid fa-circle-info text-amber-400 text-lg mt-0.5 mr-3 flex-shrink-0"></i>
+                        <p class="leading-relaxed">
+                            <strong>หมายเหตุสำคัญ:</strong> กิจกรรมนี้ไม่มีค่าใช้จ่ายใด ๆ ทั้งสิ้น! แต่เนื่องจากสถานที่รองรับจำกัด ขอความกรุณาจองที่นั่งล่วงหน้าเพื่อทีมงานจะได้จัดสรรเครื่องดื่มและพื้นที่ให้เพียงพอและจัดสภาพแวดล้อมได้ดีที่สุดครับ
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Registration Form Container (Interactive CTA) -->
+                <div id="register" class="lg:col-span-5">
+                    <div class="bg-nap-deep/80 border border-nap-primary/50 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden backdrop-blur-md">
+                        <!-- Tiny visual decoration inside form block -->
+                        <div class="absolute -right-10 -top-10 w-32 h-32 bg-nap-accent/10 rounded-full blur-2xl"></div>
+                        
+                        <!-- Header Form -->
+                        <div class="text-center mb-6">
+                            <h3 class="heading-font text-2xl font-bold text-white">ลงทะเบียนเข้าร่วมกิจกรรม</h3>
+                            <p class="text-slate-400 text-sm mt-1">กรอกข้อมูลสั้นๆ ด้านล่าง เพื่อยืนยันสิทธิ์เข้าร่วมของคุณ (ฟรี)</p>
+                        </div>
+
+                        <!-- Form UI -->
+                        <form id="napRegForm" onsubmit="handleRegistration(event)" class="space-y-4">
+                            <div>
+                                <label for="reg-name" class="block text-sm font-medium text-slate-300 mb-1">ชื่อ-นามสกุล <span class="text-rose-400">*</span></label>
+                                <input type="text" id="reg-name" required class="w-full bg-nap-dark/60 border border-nap-primary/40 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-nap-accent transition-all-300 text-sm" placeholder="คุณสมศักดิ์ รักสงบ">
+                            </div>
+
+                            <div>
+                                <label for="reg-phone" class="block text-sm font-medium text-slate-300 mb-1">เบอร์โทรศัพท์มือถือ <span class="text-rose-400">*</span></label>
+                                <input type="tel" id="reg-phone" required class="w-full bg-nap-dark/60 border border-nap-primary/40 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-nap-accent transition-all-300 text-sm" placeholder="08x-xxx-xxxx">
+                            </div>
+
+                            <div>
+                                <label for="reg-email" class="block text-sm font-medium text-slate-300 mb-1">อีเมล (ถ้ามี)</label>
+                                <input type="email" id="reg-email" class="w-full bg-nap-dark/60 border border-nap-primary/40 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-nap-accent transition-all-300 text-sm" placeholder="yourname@example.com">
+                            </div>
+
+                            <div>
+                                <label for="reg-date" class="block text-sm font-medium text-slate-300 mb-1">เลือกรอบวันเสาร์ที่คุณต้องการเข้าร่วม <span class="text-rose-400">*</span></label>
+                                <select id="reg-date" required class="w-full bg-nap-dark/60 border border-nap-primary/40 rounded-xl px-4 py-3 text-slate-200 focus:outline-none focus:border-nap-accent transition-all-300 text-sm cursor-pointer">
+                                    <option value="" disabled selected>-- เลือกเสาร์ที่ต้องการ --</option>
+                                    <option value="sat-week1">วันเสาร์นี้ (18.00 น. - 19.30 น.)</option>
+                                    <option value="sat-week2">วันเสาร์ถัดไป (18.00 น. - 19.30 น.)</option>
+                                    <option value="sat-week3">วันเสาร์ปลายเดือน (18.00 น. - 19.30 น.)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-1">สิ่งที่ต้องการบอกเราเป็นพิเศษ หรืออาการหลับยากที่เป็นอยู่</label>
+                                <textarea id="reg-comment" rows="2" class="w-full bg-nap-dark/60 border border-nap-primary/40 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-nap-accent transition-all-300 text-sm" placeholder="เช่น นอนหลับยากมาก, อยากให้แนะนำชาเฉพาะบุคคล..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 bg-gradient-to-r from-nap-accent to-emerald-400 text-nap-dark font-extrabold text-lg rounded-xl shadow-[0_4px_15px_rgba(110,255,233,0.3)] hover:shadow-[0_4px_25px_rgba(110,255,233,0.5)] transition-all-300 hover:scale-[1.01] active:scale-[0.98]">
+                                👉 ลงทะเบียนเข้าร่วมกิจกรรม (คลิกเลย!) 👈
+                            </button>
+                        </form>
+
+                        <!-- Success Alert Box (Hidden initially) -->
+                        <div id="successBox" class="hidden absolute inset-0 bg-nap-deep/95 p-8 flex flex-col justify-center items-center text-center">
+                            <div class="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-500 flex items-center justify-center text-emerald-400 mb-4 text-2xl animate-bounce">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <h4 class="heading-font text-2xl font-bold text-white mb-2">ลงทะเบียนสำเร็จแล้ว!</h4>
+                            <p class="text-slate-300 text-sm mb-6 px-4">
+                                ทีมงานได้รับข้อมูลของ <strong id="successName" class="text-nap-accent"></strong> เรียบร้อยแล้ว เราจะส่ง SMS/Email คอนเฟิร์มรอบการเข้าใช้บริการก่อนถึงวันจัดกิจกรรมครับ
+                            </p>
+                            <div class="bg-nap-dark/60 border border-nap-primary/40 rounded-xl p-4 text-left w-full max-w-sm mb-6 text-xs text-slate-300 space-y-1">
+                                <p><strong>📌 ตรวจสอบข้อมูลรอบเข้าพัก:</strong></p>
+                                <p>• ผู้จอง: <span id="summaryName"></span></p>
+                                <p>• รอบกิจกรรม: <span id="summaryDate" class="text-emerald-400 font-bold"></span></p>
+                                <p>• สถานที่: ศาลาอเนกประสงค์ / ศูนย์สุขภาพชุมชน</p>
+                            </div>
+                            <button onclick="resetForm()" class="px-6 py-2 bg-white/10 text-white rounded-lg hover:bg-white/20 transition-all-300 text-sm font-semibold">
+                                ลงทะเบียนเพิ่มเติมอีกท่าน
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer class="bg-nap-dark border-t border-nap-primary/30 py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center pb-12 border-b border-slate-800">
+                <div class="md:col-span-5 space-y-4">
+                    <a href="#" class="flex items-center space-x-2">
+                        <span class="text-2xl text-nap-accent"><i class="fa-solid fa-moon"></i></span>
+                        <span class="heading-font text-xl font-bold tracking-wider text-white">Nap<span class="text-nap-accent">Station</span></span>
+                    </a>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        โครงการ Nap Station: ส่งเสริมสุขภาพจิตและคุณภาพการนอนหลับของคนในชุมชน เพื่อรอยยิ้มและการพักผ่อนที่สมบูรณ์แบบในทุก ๆ วัน
+                    </p>
+                </div>
+                
+                <div class="md:col-span-4 space-y-2 text-sm text-slate-300">
+                    <h5 class="font-bold text-white mb-3">หน่วยงานผู้สนับสนุนหลัก</h5>
+                    <p class="flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-nap-accent"></span>
+                        กองทุนส่งเสริมสุขภาพและพัฒนาชุมชนคนรักษ์ดี
+                    </p>
+                    <p class="flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-nap-accent"></span>
+                        คณะกรรมการและจิตอาสาประชาร่วมจิตสงบ
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-2 text-sm text-slate-300">
+                    <h5 class="font-bold text-white mb-3">ช่องทางติดต่อสอบถาม</h5>
+                    <p class="flex items-center gap-2 hover:text-nap-accent transition-all-300">
+                        <i class="fa-solid fa-phone text-nap-accent"></i>
+                        <span>089-999-XXXX</span>
+                    </p>
+                    <p class="flex items-center gap-2 hover:text-nap-accent transition-all-300">
+                        <i class="fa-solid fa-comment-dots text-nap-accent"></i>
+                        <span>LINE: @napstation</span>
+                    </p>
+                    <p class="flex items-center gap-2 hover:text-nap-accent transition-all-300">
+                        <i class="fa-brands fa-facebook text-nap-accent"></i>
+                        <span>Facebook: Nap Station TH</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p>© 2026 Nap Station. สงวนลิขสิทธิ์ทั้งหมดในการออกแบบเพื่อสุขภาพที่ดี</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="hover:text-nap-accent transition-all-300">นโยบายความเป็นส่วนตัว</a>
+                    <a href="#" class="hover:text-nap-accent transition-all-300">ข้อกำหนดการใช้งาน</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Form & Checklist Processing Script -->
+    <script>
+        function handleRegistration(event) {
+            // Prevent standard form submission
+            event.preventDefault();
+            
+            // Extract values
+            const name = document.getElementById('reg-name').value;
+            const dateSelect = document.getElementById('reg-date');
+            const dateText = dateSelect.options[dateSelect.selectedIndex].text;
+            
+            // Set values inside Success Box
+            document.getElementById('successName').innerText = name;
+            document.getElementById('summaryName').innerText = name;
+            document.getElementById('summaryDate').innerText = dateText;
+            
+            // Show Success Box by removing 'hidden' class
+            const successBox = document.getElementById('successBox');
+            successBox.classList.remove('hidden');
+        }
+
+        function resetForm() {
+            // Reset form input values
+            document.getElementById('napRegForm').reset();
+            
+            // Hide Success Box
+            const successBox = document.getElementById('successBox');
+            successBox.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
+
+```
